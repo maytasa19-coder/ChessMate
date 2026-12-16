@@ -1,2 +1,0 @@
-# ChessMate
-#michals note
