@@ -3,3 +3,8 @@ ssh pi@raspberrypi.local
 
 סיסמה:
 raspberrypi
+
+חיבור לגיט:
+cd ~/ChessMate
+git remote set-url origin https://github.com/maytasa19-coder/ChessMate.git
+git pull origin main
