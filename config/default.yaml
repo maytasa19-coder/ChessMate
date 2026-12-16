@@ -1,0 +1,9 @@
+# Offline mock values only. Not validated for physical motion.
+robot_plays_white: true
+board:
+  square_size_m: 0.04
+  margin_m: 0.10
+zones:
+  rank_boundary: 4
+  observation_zone: near_side
+  transit_side: right

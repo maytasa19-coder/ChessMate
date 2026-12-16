@@ -1,0 +1,15 @@
+# Synthetic transforms for offline geometry tests only.
+# TODO: VERIFY_ON_ROBOT
+zones:
+  near_side:
+    tx: -0.16
+    ty: 0.08
+    theta_deg: 0
+    z_board_m: 0
+    x_axis_sign: 1
+  far_side:
+    tx: 0.16
+    ty: 0.40
+    theta_deg: 180
+    z_board_m: 0
+    x_axis_sign: 1
