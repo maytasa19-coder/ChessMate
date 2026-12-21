@@ -1,6 +1,7 @@
 """Chess game state management, move validation, and chess engine wrappers."""
 
 from .game_state import GameState
+from .engine import ChessEngine, FakeEngine, StockfishEngine
 from .move_validator import (
     build_chess_move,
     is_legal_uci,
@@ -12,6 +13,9 @@ from .move_validator import (
 
 __all__ = [
     "GameState",
+    "ChessEngine",
+    "FakeEngine",
+    "StockfishEngine",
     "parse_uci",
     "validate_move",
     "validate_uci",
