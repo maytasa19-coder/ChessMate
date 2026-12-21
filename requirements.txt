@@ -2,3 +2,4 @@ numpy>=1.24
 PyYAML>=6
 pytest>=7
 opencv-python>=4.8
+python-chess>=1.11
