@@ -29,3 +29,14 @@
 - **חיסכון בחשמל ב-Windows:** כיבוי `Energy-Efficient Ethernet`, `Green Ethernet` ו-`Power Saving Mode` ב-Realtek דורש PowerShell כמנהל (נכשל ב-`Access is denied` ללא הרשאות).
 - **חומרה/כבל:** תזוזות קלות של הלפטופ עלולות לגרום ל-`Link is Down` פיזי בשקע RJ45.
 - **חזרה ל-DHCP בעתיד:** אם הכבל יחובר לראוטר רגיל, להריץ `sudo nmcli con modify "Wired connection 1" ipv4.method auto && sudo nmcli con up "Wired connection 1"`.
+
+## ממצאים חשובים ומדריך מהיר לסשן הבא
+- **רשת ו-SSH:** מוגדר IPv4 סטטי `192.168.137.2/24` על `eth0` (`pi@192.168.137.2` / `pi@raspberrypi.local`, סיסמה `raspberrypi`).
+- **מצלמה וקונטיינר:** `usb_cam_node` מחזיק את `/dev/video0`, לכן מצלמים דרך `http://localhost:8080/snapshot?topic=/usb_cam/image_raw&quality=95`. הקונטיינר `armpi_pro` מריץ **Python 3.8** (הימנעו מ-`tuple[...]` בקוד שרץ בתוך ROS).
+- **זרוע ו-ArmIK:** ב-`RawIdPosDur`, השדה `duration` הוא ב**שניות (`float64`)** ולא באלפיות שנייה. פוזיציית התצפית המכוילת היא `(1=75, 2=500, 3=130, 4=790, 5=580, 6=500)`.
+- **תפיסת כלי (`e1`):** יש לתפוס בצוואר הכלי מתחת לכתר (`z=-0.042m`, סגירה `620`) ולא בבסיס המשופע (`z=-0.065m`).
+- **שלדה (Mecanum):** `/chassis_control/set_velocity` (`SetVelocity`): `90°` קדימה, `270°` אחורה, `0°` ימינה, `180°` שמאלה; תמיד לפרסם `(0, 0, 0)` אחרי כל פולס.
+- **ראייה ממוחשבת:** זיהוי פינות הלוח הריק עובד אוטומטית עם `findChessboardCornersSB(..., CALIB_CB_EXHAUSTIVE | CALIB_CB_NORMALIZE_IMAGE)`. אין להסתמך על סף HSV לבן בלבד (מזהה גם משבצות ריקות).
+- **הרצה מהירה בפעם הבאה (לוח ריק מול הרובוט):**
+  1. `python3 scripts/auto_calibrate_board.py --align-chassis` (יישור אוטומטי + `tests/test_images/empty.jpg` + `config/board_calibration.yaml`).
+  2. `python3 scripts/vision_pick_white_king.py` (בדיקה והרמה בהנחיית מצלמה).
