@@ -30,6 +30,10 @@
 - **חומרה/כבל:** תזוזות קלות של הלפטופ עלולות לגרום ל-`Link is Down` פיזי בשקע RJ45.
 - **חזרה ל-DHCP בעתיד:** אם הכבל יחובר לראוטר רגיל, להריץ `sudo nmcli con modify "Wired connection 1" ipv4.method auto && sudo nmcli con up "Wired connection 1"`.
 
+## סיכום ספרינט 2 (מטרה: זיהוי כלים על הלוח) — נכון ל-2026-12-30
+- **מה הושג:** צילום לוח מלא (`tests/test_images/position.jpg`) ולוח ריק (`tests/test_images/empty.jpg`), אימות זיהוי פינות אוטומטי (`findChessboardCornersSB` עם `CALIB_CB_EXHAUSTIVE | CALIB_CB_NORMALIZE_IMAGE`), הרמת המלך הלבן מ-`e1` בהנחיית מצלמה (`scripts/vision_pick_white_king.py`), כתיבת סקריפט כיול עצמי עם גלגלים (`scripts/auto_calibrate_board.py`) והוספת טסט אינטגרציה (`tests/integration/test_robot_vision_and_calibration.py`).
+- **מה נשאר לסיום ספרינט 2:** כיול ספי `ClassifierConfig` (`src/vision/piece_classifier.py`) על `empty.jpg` + `position.jpg` כך ש-`recognize_board` יחזיר במדויק 16 לבנים, 16 שחורים ו-32 ריקות (כרגע מחזיר 28/34 בגלל ספים סינתטיים).
+
 ## ממצאים חשובים ומדריך מהיר לסשן הבא
 - **רשת ו-SSH:** מוגדר IPv4 סטטי `192.168.137.2/24` על `eth0` (`pi@192.168.137.2` / `pi@raspberrypi.local`, סיסמה `raspberrypi`).
 - **מצלמה וקונטיינר:** `usb_cam_node` מחזיק את `/dev/video0`, לכן מצלמים דרך `http://localhost:8080/snapshot?topic=/usb_cam/image_raw&quality=95`. הקונטיינר `armpi_pro` מריץ **Python 3.8** (הימנעו מ-`tuple[...]` בקוד שרץ בתוך ROS).
