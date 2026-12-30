@@ -12,13 +12,13 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_SNAPSHOT_URL = "http://localhost:8080/snapshot?topic=/usb_cam/image_raw&quality=95"
-# Calibrated observation pose verified on 2026-12-30 (all 64 squares & 32 pieces visible)
+# Calibrated observation pose verified on 2026-12-30 (all 64 squares & 32 pieces visible, zero gripper overlap)
 DEFAULT_OBSERVATION_POSE = (
     (1, 75),   # gripper open
     (2, 500),  # wrist roll centered
-    (3, 140),  # wrist pitch framing full board with top/bottom margins
-    (4, 825),  # elbow
-    (5, 625),  # shoulder
+    (3, 130),  # wrist pitch framing full board with clear top/bottom margins
+    (4, 790),  # elbow raised slightly for cleaner pawn visibility
+    (5, 580),  # shoulder lifted for overhead perspective
     (6, 500),  # base yaw centered
 )
 
